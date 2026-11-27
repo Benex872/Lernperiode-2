@@ -52,6 +52,14 @@ Heute habe ich meinen Alphabetischen Zuordner so verbessert das er nicht direkt 
 Heute habe ich dieses Programm fast fertig geschriebene jedoch hatte ich noch paar Probleme bei ein Paar eingaben weil ich sie nicht immer wieder raus ziehen konnte.
 
 ## 27.11.2026
-- [ ] Denn Code Stat Programm noch zum Laufen bringen
-- [ ] Die Charakter Erstellung hinzufügen und diese auch zum Laufen bringen.
-- [ ] Die Angriff Moves verbessern mit mehr schaden und realistischeren Reaktionen.
+- [x] Denn Code Stat Programm noch zum Laufen bringen
+- [x] Die Charakter Erstellung hinzufügen und diese auch zum Laufen bringen.
+- [x] Die Angriff Moves verbessern mit mehr schaden und realistischeren Reaktionen.
+- [x] Den Benutzer die Möglichkeit geben ob er überhaupt das Programm spielen will und wenn nicht soll er verabschiedet werden.
+
+Heute habe ich das Stat Programm verbessert und es nun auch richtig zum laufen gebracht aber jetzt funktioniert auch das Charakter hinzufügen.
+
+### 04.11.2026
+- [ ] ich will Programmieren das wenn man im Stat Programm spiel kämpfen geht das Leben Rot angezeigt wird.
+- [ ] ich Programmiere bei meinem Stat Programm Spiel das wenn man kämpgen geht der Schaden denn man dem gegner hinzufügt Gelb angezeigt wird.
+- [ ] Ich Programmiere zwei Moduse eins das Normale in dem man entscheiden kann zwischen easy,normal,hard und extreme und noch den Ranked modus in dem man Pünkte sammelt und man darauf hin auf einem Leaderboard sehen kann.
