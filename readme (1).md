@@ -48,4 +48,10 @@ Heute habe ich meinen Alphabetischen Zuordner so verbessert das er nicht direkt 
 - [x] Denn Programm so verbessern damit er nicht crasht bei ungültigen Eingaben sonder,denn Benutzer wieder holft darauf hinweist das es eine ungültige eingabe ist
 - [x] Eine Spiel Funktion hinein bauen.
 - [x] denn Code noch so verbessern damit er bei der Gross und Klein Schreibung nicht abstürtzt.
+
 Heute habe ich dieses Programm fast fertig geschriebene jedoch hatte ich noch paar Probleme bei ein Paar eingaben weil ich sie nicht immer wieder raus ziehen konnte.
+
+## 27.11.2026
+- [ ] Denn Code Stat Programm noch zum Laufen bringen
+- [ ] Die Charakter Erstellung hinzufügen und diese auch zum Laufen bringen.
+- [ ] Die Angriff Moves verbessern mit mehr schaden und realistischeren Reaktionen.
