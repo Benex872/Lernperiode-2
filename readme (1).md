@@ -59,7 +59,20 @@ Heute habe ich dieses Programm fast fertig geschriebene jedoch hatte ich noch pa
 
 Heute habe ich das Stat Programm verbessert und es nun auch richtig zum laufen gebracht aber jetzt funktioniert auch das Charakter hinzufügen.
 
-### 04.11.2026
+## 04.11.2026
 - [x] ich will Programmieren das wenn man im Stat Programm spiel kämpfen geht das Leben Rot angezeigt wird.
 - [x] ich Programmiere bei meinem Stat Programm Spiel das wenn man kämpgen geht der Schaden denn man dem gegner hinzufügt Gelb angezeigt wird.
-- [x] Ich Programmiere zwei Moduse eins das Normale in dem man entscheiden kann zwischen easy,normal,hard und extreme und noch den Ranked modus in dem man Pünkte sammelt und man darauf hin auf einem Leaderboard sehen kann.
+- [x] Ich Programmiere ein Normal Modus in dem man entscheiden kann zwischen easy,normal,hard und extreme. 
+- [x] Ich Programmiere ein Ranked modus in dem man Pünkte sammelt und man darauf hin auf einem Leaderboard sehen kann.
+
+Heute habe ich mein Stat Programm zum Grossteil Fertig Programmiert und habe dabei gelernt wie man einem text eine Farbe hinzufügt.
+
+## 11.11.2026
+
+- [ ] Einen Programm Programmieren in dem man Zeitreisen kann man soll in die Zukunft und Vergangenheit reisen können
+  
+- [ ] Dem Programm noch eine Funktion hinzufügen in dem man auch Spezielle Datum auswählen kann.
+  
+- [ ] Ein Programm Programmieren in dem Man dem Programm seine jetzigen Noten nennen kann und dann seine Ziel Note und er dir sagt welche Noten du noch holen musst zum diese zu erreichen.
+  
+- [ ] Dem Programm noch die Funktion einfügen dass man auch 1/4 Noten und 1/2 Noten einfügen kann.
