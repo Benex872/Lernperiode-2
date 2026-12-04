@@ -1,298 +1,370 @@
+
+string[] playerNames = { "John Doe", "Jane Smith", "Max Mustermann", "" };
+
+int[] health = { 100, 80, 90, 0 };
+int[] mana = { 50, 70, 60, 0 };
+int[] level = { 10, 12, 11, 1 };
+int[] experience = { 1000, 1200, 1100, 0 };
+int[] rankedPoints = { 0, 0, 0, 0 };
+
+int selectedPlayer = 0;
+
 Console.WriteLine("================================");
 Console.WriteLine("==========PLAYER-STATS==========");
 Console.WriteLine("================================");
-Console.WriteLine("Möchten sie das Programm Player-Stats starten? (ja/nein) ");
-string startOption = Console.ReadLine();
-if (startOption == "ja")
+
+Console.WriteLine("Möchten Sie das Programm starten? (ja/nein)");
+string startOption = Console.ReadLine().ToLower();
+
+if (startOption != "ja")
 {
-    Console.WriteLine("Von welchem Spieler möchtest du die Stats sehen?");
-    Console.WriteLine("Zur auswahl stehen folgende Spieler: John Doe, Jane Smith, Max Mustermann");
+    Console.WriteLine("Bis zum nächsten Mal!");
+    return;
+}
 
+string menuOption;
 
-    string selectedPlayer;
-    do
+do
+{
+    Console.WriteLine();
+    Console.WriteLine("================================");
+    Console.WriteLine("===========HAUPTMENÜ============");
+    Console.WriteLine("================================");
+
+    Console.WriteLine("Aktueller Spieler: " + playerNames[selectedPlayer]);
+    Console.WriteLine();
+    Console.WriteLine("1. Spieler auswählen");
+    Console.WriteLine("2. Stats ansehen");
+    Console.WriteLine("3. Spieler leveln");
+    Console.WriteLine("4. Buff geben");
+    Console.WriteLine("5. Neuen Spieler erstellen");
+    Console.WriteLine("6. Normal-Modus");
+    Console.WriteLine("7. Ranked-Modus");
+    Console.WriteLine("8. Leaderboard");
+    Console.WriteLine("9. Spiel verlassen");
+
+    menuOption = Console.ReadLine();
+
+    if (menuOption == "1")
     {
-       selectedPlayer = Console.ReadLine();
-        if (selectedPlayer == "John Doe")
+        for (int i = 0; i < playerNames.Length; i++)
         {
-            Console.WriteLine("Player Name: John Doe");
-            Console.WriteLine("Health: 100");
-            Console.WriteLine("Mana: 50");
-            Console.WriteLine("Level: 10");
-            Console.WriteLine("Experience: 1000");
+            if (playerNames[i] != "")
+            {
+                Console.WriteLine((i + 1) + ". " + playerNames[i]);
+            }
         }
-        else if (selectedPlayer == "Jane Smith")
-        {
-            Console.WriteLine("Player Name: Jane Smith");
-            Console.WriteLine("Health: 80");
-            Console.WriteLine("Mana: 70");
-            Console.WriteLine("Level: 12");
-            Console.WriteLine("Experience: 1200");
-        }
-        else if (selectedPlayer == "Max Mustermann")
-        {
-            Console.WriteLine("Player Name: Max Mustermann");
-            Console.WriteLine("Health: 90");
-            Console.WriteLine("Mana: 60");
-            Console.WriteLine("Level: 11");
-            Console.WriteLine("Experience: 1100");
-        }
-    } while (selectedPlayer != "John Doe" && selectedPlayer != "Jane Smith" && selectedPlayer != "Max Mustermann");
 
+        Console.WriteLine("Welchen Spieler möchten Sie auswählen?");
 
-    Console.WriteLine("Wollen sie einem Spieler einen Buff geben? (ja/nein)");
-    string Antwort = Console.ReadLine();
-    if (Antwort == "ja")
-    {
-        Console.WriteLine("Welchem Spieler möchten Sie einen Buff geben?");
-        string selectedPlayerToBuff = Console.ReadLine();
+        if (int.TryParse(Console.ReadLine(), out int choice) &&
+            choice >= 1 && choice <= playerNames.Length &&
+            playerNames[choice - 1] != "")
+        {
+            selectedPlayer = choice - 1;
 
-        if (selectedPlayerToBuff == "John Doe")
-        {
-            Console.WriteLine("John Doe erhält einen Buff!");
-        }
-        else if (selectedPlayerToBuff == "Jane Smith")
-        {
-            Console.WriteLine("Jane Smith erhält einen Buff!");
-        }
-        else if (selectedPlayerToBuff == "Max Mustermann")
-        {
-            Console.WriteLine("Max Mustermann erhält einen Buff!");
+            Console.WriteLine("Sie spielen nun mit " +
+                playerNames[selectedPlayer]);
         }
         else
         {
-            Console.WriteLine("Ungültiger Spielername. Bitte wähle einen der angegebenen Spieler.");
+            Console.WriteLine("Ungültige Auswahl!");
         }
     }
-    else if (Antwort == "nein")
-    {
-        Console.WriteLine("Kein Buff wird gegeben.");
-    }
-    else
-    {
-        Console.WriteLine("Ungültige Eingabe. Bitte antworte mit 'ja' oder 'nein'.");
-    }
-    Console.WriteLine(" Wollen sie einen Komplett neuen Spieler erstellen? (ja/nein)");
 
-    string Antwort2 = Console.ReadLine();
-    string newPlayerName = "";
-    int newPlayerHealth = 0;
-    int newPlayerMana = 0;
-
-    if (Antwort2 == "ja")
+    else if (menuOption == "2")
     {
+        Console.WriteLine("==========STATS==========");
+        Console.WriteLine("Name: " + playerNames[selectedPlayer]);
+
+        Console.ForegroundColor = ConsoleColor.Red;
+        Console.WriteLine("Health: " + health[selectedPlayer]);
+        Console.ResetColor();
+
+        Console.ForegroundColor = ConsoleColor.Blue;
+        Console.WriteLine("Mana: " + mana[selectedPlayer]);
+        Console.ResetColor();
+
+        Console.WriteLine("Level: " + level[selectedPlayer]);
+        Console.WriteLine("Experience: " + experience[selectedPlayer]);
+        Console.WriteLine("Ranked Points: " + rankedPoints[selectedPlayer]);
+    }
+
+    else if (menuOption == "3")
+    {
+        level[selectedPlayer]++;
+        health[selectedPlayer] += 10;
+        mana[selectedPlayer] += 5;
+
+        Console.WriteLine("Sie haben Ihren Spieler gelevelt!");
+        Console.WriteLine("Neues Level: " + level[selectedPlayer]);
+    }
+
+    else if (menuOption == "4")
+    {
+        health[selectedPlayer] += 20;
+        mana[selectedPlayer] += 10;
+
+        Console.ForegroundColor = ConsoleColor.Green;
+        Console.WriteLine("Buff erfolgreich hinzugefügt!");
+        Console.WriteLine("+20 Health");
+        Console.WriteLine("+10 Mana");
+        Console.ResetColor();
+    }
+
+    else if (menuOption == "5")
+    {
+        if (playerNames[3] != "")
+        {
+            Console.WriteLine("Sie haben bereits einen eigenen Spieler.");
+            continue;
+        }
+
         Console.WriteLine("Wie soll der neue Spieler heissen?");
-        newPlayerName = Console.ReadLine();
+        string newName = Console.ReadLine();
 
-        Console.WriteLine("Wie viel HP soll der Spieler haben?");
-        newPlayerHealth = Convert.ToInt32(Console.ReadLine());
+        Console.WriteLine("Wie viel Health soll der Spieler haben?");
+
+        bool validHealth = int.TryParse(
+            Console.ReadLine(), out int newHealth);
 
         Console.WriteLine("Wie viel Mana soll der Spieler haben?");
-        newPlayerMana = Convert.ToInt32(Console.ReadLine());
-    }
 
-    Console.WriteLine(" Wollen sie nun mit dem neuen Spieler spielen? (ja/nein)");
+        bool validMana = int.TryParse(
+            Console.ReadLine(), out int newMana);
 
-    string Option = Console.ReadLine();
-    string Spielerwahl = selectedPlayer;
-    
-    do
-    {
-        
-        if (Option == "ja")
+        if (!string.IsNullOrWhiteSpace(newName) &&
+            validHealth && validMana &&
+            newHealth > 0 && newMana >= 0)
         {
-           
+            playerNames[3] = newName;
+            health[3] = newHealth;
+            mana[3] = newMana;
+            level[3] = 1;
+            experience[3] = 0;
+            rankedPoints[3] = 0;
 
-            Console.WriteLine("Ihnen Stehen folgende Spieler zur Verfügung:");
-            Console.WriteLine("John Doe, Jane Smith, Max Mustermann, " + newPlayerName);
-            Spielerwahl = Console.ReadLine();
-            if (Spielerwahl == "John Doe")
-            {
-                Console.WriteLine("Sie spielen nun mit John Doe");
-            }
-            else if (Spielerwahl == "Jane Smith")
-            {
-                Console.WriteLine("Sie spielen nun mit Jane Smith");
-            }
-            else if (Spielerwahl == "Max Mustermann")
-            {
-                Console.WriteLine("Sie spielen nun mit Max Mustermann");
-            }
-            else if (newPlayerName != "" && Spielerwahl == newPlayerName)
-            {
-                Console.WriteLine("Sie spielen nun mit " + newPlayerName);
-            }
-        }
-    } while (Option == "ja" && Spielerwahl != "John Doe" && Spielerwahl != "Jane Smith" && Spielerwahl != "Max Mustermann" && (newPlayerName == "" || Spielerwahl != newPlayerName));
+            selectedPlayer = 3;
 
-
-    Console.WriteLine(" Sie starten nun mit dem Spieler " + Spielerwahl);
-    Console.WriteLine(" Sie haben nun die Möglichkeit den Spieler zu leveln, Buffs zu geben oder die Stats zu sehen");
-    String Spieleroption = Console.ReadLine();
-    if (Spieleroption == "leveln")
-    {
-        Console.WriteLine("Sie haben den Spieler erfolgreich gelevelt!");
-    }
-    else if (Spieleroption == "Buffs geben")
-    {
-        Console.WriteLine("Sie haben dem Spieler erfolgreich einen Buff gegeben!");
-    }
-    else if (Spieleroption == "Stats sehen")
-    {
-        Console.WriteLine("Hier sind die Stats des Spielers:");
-        Console.WriteLine("Name: " + Spielerwahl);
-        if (Spielerwahl == "John Doe")
-        {
-            Console.WriteLine("Health: 100");
-            Console.WriteLine("Mana: 50");
-            Console.WriteLine("Level: 10");
-            Console.WriteLine("Experience: 1000");
-        }
-        else if (Spielerwahl == "Jane Smith")
-        {
-            Console.WriteLine("Health: 80");
-            Console.WriteLine("Mana: 70");
-            Console.WriteLine("Level: 12");
-            Console.WriteLine("Experience: 1200");
-        }
-        else if (Spielerwahl == "Max Mustermann")
-        {
-            Console.WriteLine("Health: 90");
-            Console.WriteLine("Mana: 60");
-            Console.WriteLine("Level: 11");
-            Console.WriteLine("Experience: 1100");
+            Console.WriteLine("Spieler erfolgreich erstellt!");
         }
         else
         {
-            Console.WriteLine("Health: " + newPlayerHealth);
-            Console.WriteLine("Mana: " + newPlayerMana);
-            Console.WriteLine("Level: 1");
-            Console.WriteLine("Experience: 0");
+            Console.WriteLine("Ungültige Angaben!");
         }
     }
-    else
-    {
-        Console.WriteLine("Ungültige Eingabe. Bitte wähle eine der angegebenen Optionen.");
-    }
 
-    Console.WriteLine("Sie beginnen nun mit dem Spiel");
-    Console.WriteLine("Sie begegnen nun einem goblin!!!");
-    Console.WriteLine("Wollen sie den goblin bekämpfen oder fliehen? (bekämpfen/fliehen)");
-    string fightOption = Console.ReadLine();
-    if (fightOption == "bekämpfen")
+    else if (menuOption == "6" || menuOption == "7")
     {
-        Console.WriteLine("Wollen sie die Stats des goblins sehen? (ja/nein)");
-        string statsOption = Console.ReadLine();
-        if (statsOption == "ja")
-        {
-            Console.WriteLine("Hier sind die Stats des goblins:");
-            Console.WriteLine("Health: 50");
-            Console.WriteLine("Mana: 15");
-            Console.WriteLine("Level: 1");
-            Console.WriteLine("Experience: 10");
-        }
-        {
-            Console.WriteLine("Welchen Angriff wollen sie benutzen? (Schwert, Magie, Bogen)");
-            string attackOption = Console.ReadLine();
-            if (attackOption == "Schwert")
-            {
-                Console.WriteLine("Sie haben den goblin mit dem Schwert einen kritischen Treffer gegeben!");
-                Console.WriteLine("Der Goblin hat nun 10 Health übrig!");
-                Console.WriteLine("Der Goblin greift nun sie an mit einem Magischen Feuerball!!");
-                Console.WriteLine("Der Goblin hat ihnen ein kritischen Treffer gegeben und sie haben nun nur noch 20 Health übrig!");
-                Console.WriteLine("Sie können nun keine Longrange-Angriffe mehr ausführen!!");
-                Console.WriteLine("Ihnen steht nur noch ein Angriff mit dem Schwert zur Verfügung!");
-                Console.WriteLine("Wollen sie ihn angreifen oder fliehen? (angreifen/fliehen)");
-                string fightOption2 = Console.ReadLine();
-                if (fightOption2 == "angreifen")
-                {
-                    Console.WriteLine("Sie haben den goblin mit dem Schwert einen kritischen Treffer gegeben!");
-                    Console.WriteLine("Der Goblin hat nun 0 Health übrig!");
-                    Console.WriteLine("Sie haben den goblin besiegt und erhalten 10 Erfahrungspunkte!");
-                }
-                else if (fightOption2 == "fliehen")
-                {
-                    Console.WriteLine("Sie fliehen vor dem goblin!");
-                    Console.WriteLine("Sie sind entkommen und haben keine Erfahrungspunkte erhalten.");
-                }
-                else
-                {
-                    Console.WriteLine("Ungültige Eingabe. Bitte wähle eine der angegebenen Optionen.");
-                }
-            }
-            else if (attackOption == "Magie")
-            {
-                Console.WriteLine("Sie haben den goblin mit Magie einen kritischen Treffer gegeben!!");
-                Console.WriteLine("Der Goblin hat nun 10 Health übrig!");
-                Console.WriteLine("Der Goblin hat ihnen ein kritischen Treffer gegeben und sie haben nun nur noch 20 Health übrig!");
-                Console.WriteLine("Sie können nun keine Longrange-Angriffe mehr ausführen!!");
-                Console.WriteLine("Ihnen steht nur noch ein Angriff mit dem Schwert zur Verfügung!");
-                Console.WriteLine("Wollen sie ihn angreifen oder fliehen? (angreifen/fliehen)");
-                string fightOption2 = Console.ReadLine();
-                if (fightOption2 == "angreifen")
-                {
-                    Console.WriteLine("Sie haben den goblin mit dem Schwert einen kritischen Treffer gegeben!");
-                    Console.WriteLine("Der Goblin hat nun 0 Health übrig!");
-                    Console.WriteLine("Sie haben den goblin besiegt und erhalten 10 Erfahrungspunkte!");
-                }
-                else if (fightOption2 == "fliehen")
-                {
-                    Console.WriteLine("Sie fliehen vor dem goblin!");
-                    Console.WriteLine("Sie sind entkommen und haben keine Erfahrungspunkte erhalten.");
-                }
-                else
-                {
-                    Console.WriteLine("Ungültige Eingabe. Bitte wähle eine der angegebenen Optionen.");
-                }
+        bool ranked = menuOption == "7";
 
-            }
-            else if (attackOption == "Bogen")
+        int goblinHealth = 50;
+        int goblinDamage = 15;
+
+        if (!ranked)
+        {
+            Console.WriteLine("Wählen Sie einen Schwierigkeitsgrad:");
+            Console.WriteLine("1. Easy");
+            Console.WriteLine("2. Normal");
+            Console.WriteLine("3. Hard");
+            Console.WriteLine("4. Extreme");
+
+            string difficulty = Console.ReadLine();
+
+            if (difficulty == "1")
             {
-                Console.WriteLine("Sie haben den goblin mit dem Bogen einen kritischen Treffer gegeben!");
-                Console.WriteLine("Der Goblin hat nun 10 Health übrig!");
-                Console.WriteLine("Der Goblin hat ihnen ein kritischen Treffer gegeben und sie haben nun nur noch 20 Health übrig!");
-                Console.WriteLine("Sie können nun keine Longrange-Angriffe mehr ausführen!!");
-                Console.WriteLine("Ihnen steht nur noch ein Angriff mit dem Schwert zur Verfügung!");
-                Console.WriteLine("Wollen sie ihn angreifen oder fliehen? (angreifen/fliehen)");
-                string fightOption2 = Console.ReadLine();
-                if (fightOption2 == "angreifen")
-                {
-                    Console.WriteLine("Sie haben den goblin mit dem Schwert einen kritischen Treffer gegeben!");
-                    Console.WriteLine("Der Goblin hat nun 0 Health übrig!");
-                    Console.WriteLine("Sie haben den goblin besiegt und erhalten 10 Erfahrungspunkte!");
-                }
-                else if (fightOption2 == "fliehen")
-                {
-                    Console.WriteLine("Sie fliehen vor dem goblin!");
-                    Console.WriteLine("Sie sind entkommen und haben keine Erfahrungspunkte erhalten.");
-                }
-                else
-                {
-                    Console.WriteLine("Ungültige Eingabe. Bitte wähle eine der angegebenen Optionen.");
-                }
+                goblinHealth = 30;
+                goblinDamage = 10;
+            }
+            else if (difficulty == "2")
+            {
+                goblinHealth = 50;
+                goblinDamage = 15;
+            }
+            else if (difficulty == "3")
+            {
+                goblinHealth = 80;
+                goblinDamage = 25;
+            }
+            else if (difficulty == "4")
+            {
+                goblinHealth = 120;
+                goblinDamage = 40;
             }
             else
             {
-                Console.WriteLine("Ungültige Eingabe. Bitte wähle eine der angegebenen Optionen.");
+                Console.WriteLine("Ungültige Schwierigkeit!");
+                continue;
+            }
+        }
+        else
+        {
+            goblinHealth = 80;
+            goblinDamage = 25;
+
+            Console.ForegroundColor = ConsoleColor.Magenta;
+            Console.WriteLine("RANKED-MODUS GESTARTET!");
+            Console.ResetColor();
+        }
+
+        int playerHealth = health[selectedPlayer];
+        int playerMana = mana[selectedPlayer];
+
+        bool escaped = false;
+
+        Console.WriteLine("Sie begegnen einem Goblin!");
+
+        while (playerHealth > 0 && goblinHealth > 0)
+        {
+            Console.WriteLine();
+            Console.WriteLine("==========================");
+
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine("Ihre Health: " + playerHealth);
+            Console.WriteLine("Goblin Health: " + goblinHealth);
+            Console.ResetColor();
+
+            Console.ForegroundColor = ConsoleColor.Blue;
+            Console.WriteLine("Ihr Mana: " + playerMana);
+            Console.ResetColor();
+
+            Console.WriteLine("==========================");
+
+            Console.WriteLine("Welchen Angriff möchten Sie benutzen?");
+            Console.WriteLine("1. Schwert (30 Schaden)");
+            Console.WriteLine("2. Magie (40 Schaden, 15 Mana)");
+            Console.WriteLine("3. Bogen (20 Schaden)");
+            Console.WriteLine("4. Fliehen");
+
+            string attackOption = Console.ReadLine();
+
+            int damage = 0;
+
+            if (attackOption == "1")
+            {
+                damage = 30;
+            }
+            else if (attackOption == "2")
+            {
+                if (playerMana >= 15)
+                {
+                    damage = 40;
+                    playerMana -= 15;
+                }
+                else
+                {
+                    Console.WriteLine("Sie haben nicht genug Mana!");
+                    continue;
+                }
+            }
+            else if (attackOption == "3")
+            {
+                damage = 20;
+            }
+            else if (attackOption == "4")
+            {
+                Console.WriteLine("Sie sind geflohen!");
+                escaped = true;
+                break;
+            }
+            else
+            {
+                Console.WriteLine("Ungültige Eingabe!");
+                continue;
+            }
+
+            damage = Math.Min(damage, goblinHealth);
+            goblinHealth -= damage;
+
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine("Sie verursachen " + damage + " Schaden!");
+            Console.ResetColor();
+
+            if (goblinHealth <= 0)
+            {
+                Console.ForegroundColor = ConsoleColor.Green;
+                Console.WriteLine("Sie haben den Goblin besiegt!");
+                Console.WriteLine("+10 Erfahrungspunkte");
+                Console.ResetColor();
+
+                experience[selectedPlayer] += 10;
+
+                if (ranked)
+                {
+                    rankedPoints[selectedPlayer] += 25;
+
+                    Console.ForegroundColor = ConsoleColor.Green;
+                    Console.WriteLine("+25 Ranked Points");
+                    Console.ResetColor();
+                }
+
+                break;
+            }
+
+            playerHealth = Math.Max(0, playerHealth - goblinDamage);
+
+            Console.WriteLine("Der Goblin greift Sie an!");
+
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine("Ihre verbleibende Health: " + playerHealth);
+            Console.ResetColor();
+        }
+
+        if (playerHealth <= 0)
+        {
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine("Sie haben den Kampf verloren!");
+            Console.ResetColor();
+        }
+
+        if (ranked && (playerHealth <= 0 || escaped))
+        {
+            rankedPoints[selectedPlayer] =
+                Math.Max(0, rankedPoints[selectedPlayer] - 10);
+
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine("Bis zu 10 Ranked Points verloren.");
+            Console.ResetColor();
+        }
+    }
+
+    else if (menuOption == "8")
+    {
+        Console.WriteLine("==============================");
+        Console.WriteLine("==========LEADERBOARD=========");
+        Console.WriteLine("==============================");
+
+        string[] sortedNames = (string[])playerNames.Clone();
+        int[] sortedPoints = (int[])rankedPoints.Clone();
+
+        Array.Sort(sortedPoints, sortedNames);
+
+        int position = 1;
+
+        for (int i = sortedPoints.Length - 1; i >= 0; i--)
+        {
+            if (sortedNames[i] != "")
+            {
+                Console.WriteLine(position + ". " +
+                    sortedNames[i] + " | " +
+                    sortedPoints[i] + " Punkte");
+
+                position++;
             }
         }
     }
-    else if (fightOption == "fliehen")
+
+    else if (menuOption == "9")
     {
-        Console.WriteLine("Sie fliehen vor dem goblin!");
-        Console.WriteLine("Sie sind entkommen und haben keine Erfahrungspunkte erhalten.");
+        Console.WriteLine("Vielen Dank fürs Spielen!");
     }
-} 
 
-else if (startOption == "nein")
-{
+    else
+    {
+        Console.WriteLine("Ungültige Eingabe!");
+    }
 
-    Console.WriteLine("Ein Schönen Tag noch und bis zum nächsten mal!");
-
-}
-else
-{
-    Console.WriteLine("Ungültige Eingabe. Bitte antworte mit 'ja' oder 'nein'.");
+} while (menuOption != "9");
 
 }
 
