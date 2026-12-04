@@ -60,6 +60,6 @@ Heute habe ich dieses Programm fast fertig geschriebene jedoch hatte ich noch pa
 Heute habe ich das Stat Programm verbessert und es nun auch richtig zum laufen gebracht aber jetzt funktioniert auch das Charakter hinzufügen.
 
 ### 04.11.2026
-- [ ] ich will Programmieren das wenn man im Stat Programm spiel kämpfen geht das Leben Rot angezeigt wird.
-- [ ] ich Programmiere bei meinem Stat Programm Spiel das wenn man kämpgen geht der Schaden denn man dem gegner hinzufügt Gelb angezeigt wird.
-- [ ] Ich Programmiere zwei Moduse eins das Normale in dem man entscheiden kann zwischen easy,normal,hard und extreme und noch den Ranked modus in dem man Pünkte sammelt und man darauf hin auf einem Leaderboard sehen kann.
+- [x] ich will Programmieren das wenn man im Stat Programm spiel kämpfen geht das Leben Rot angezeigt wird.
+- [x] ich Programmiere bei meinem Stat Programm Spiel das wenn man kämpgen geht der Schaden denn man dem gegner hinzufügt Gelb angezeigt wird.
+- [x] Ich Programmiere zwei Moduse eins das Normale in dem man entscheiden kann zwischen easy,normal,hard und extreme und noch den Ranked modus in dem man Pünkte sammelt und man darauf hin auf einem Leaderboard sehen kann.
