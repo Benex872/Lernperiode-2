@@ -1,0 +1,52 @@
+﻿
+Console.WriteLine("================================");
+Console.WriteLine("========== ZEITMASCHINE =========");
+Console.WriteLine("================================");
+
+DateTime datum = DateTime.Today;
+
+Console.WriteLine("Heutiges Datum: " + datum.ToShortDateString());
+
+Console.WriteLine("1. Zukunft");
+Console.WriteLine("2. Vergangenheit");
+Console.WriteLine("3. Spezielles Datum");
+
+string auswahl = Console.ReadLine();
+
+if (auswahl == "1")
+{
+    Console.WriteLine("Wie viele Jahre?");
+    int jahre = Convert.ToInt32(Console.ReadLine());
+
+    datum = datum.AddYears(jahre);
+    Console.WriteLine("Du bist jetzt in der Zukunft!");
+}
+else if (auswahl == "2")
+{
+    Console.WriteLine("Wie viele Jahre?");
+    int jahre = Convert.ToInt32(Console.ReadLine());
+
+    datum = datum.AddYears(-jahre);
+    Console.WriteLine("Du bist jetzt in der Vergangenheit!");
+}
+else if (auswahl == "3")
+{
+    Console.WriteLine("Gib ein Jahr ein:");
+    int jahr = Convert.ToInt32(Console.ReadLine());
+
+    Console.WriteLine("Gib einen Monat ein:");
+    int monat = Convert.ToInt32(Console.ReadLine());
+
+    Console.WriteLine("Gib einen Tag ein:");
+    int tag = Convert.ToInt32(Console.ReadLine());
+
+    datum = new DateTime(jahr, monat, tag);
+
+    Console.WriteLine("Zeitreise erfolgreich!");
+}
+else
+{
+    Console.WriteLine("Ungültige Auswahl!");
+}
+
+Console.WriteLine("Aktuelles Datum: " + datum.ToShortDateString());
