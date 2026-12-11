@@ -69,10 +69,10 @@ Heute habe ich mein Stat Programm zum Grossteil Fertig Programmiert und habe dab
 
 ## 11.12.2026
 
-- [ ] Einen Programm Programmieren in dem man Zeitreisen kann man soll in die Zukunft und Vergangenheit reisen können
+- [x] Einen Programm Programmieren in dem man Zeitreisen kann man soll in die Zukunft und Vergangenheit reisen können
 
-- [ ] Dem Programm noch eine Funktion hinzufügen in dem man auch Spezielle Datum auswählen kann.
+- [x] Dem Programm noch eine Funktion hinzufügen in dem man auch Spezielle Datum auswählen kann.
   
-- [ ] Ein Programm Programmieren in dem Man dem Programm seine jetzigen Noten nennen kann und dann seine Ziel Note und er dir sagt welche Noten du noch holen musst zum diese zu erreichen.
+- [x] Ein Programm Programmieren in dem Man dem Programm seine jetzigen Noten nennen kann und dann seine Ziel Note und er dir sagt welche Noten du noch holen musst zum diese zu erreichen.
   
-- [ ] Dem Programm noch die Funktion einfügen dass man auch 1/4 Noten und 1/2 Noten einfügen kann.
+- [x] Dem Programm noch die Funktion einfügen dass man auch 1/4 Noten und 1/2 Noten einfügen kann.
