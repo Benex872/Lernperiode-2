@@ -76,3 +76,12 @@ Heute habe ich mein Stat Programm zum Grossteil Fertig Programmiert und habe dab
 - [x] Ein Programm Programmieren in dem Man dem Programm seine jetzigen Noten nennen kann und dann seine Ziel Note und er dir sagt welche Noten du noch holen musst zum diese zu erreichen.
   
 - [x] Dem Programm noch die Funktion einfügen dass man auch 1/4 Noten und 1/2 Noten einfügen kann.
+
+
+## 18.12.2026
+- [ ] Eine Reflexion schreiben.
+- [ ] Das Stat Programm soll die möglickeit haben verschiedene gegner auszuwählen.
+- [ ] Ein Rechner Programm das eine Geheime funktion hat.
+- [ ] ein Programm Bauen in dem man zwischen einen Zahlen Guesser und einen Würfel guesser enrtscheiden kann.
+- [ ] Ein Franz und englisch vocy programm machen bei dem man die wörter selber einfügen kann.
+- [ ] ein Programm schreiben in dem man Mathe rechnen kann und es eine geheime funktion hat in der man ein spiel unlocken kann.
