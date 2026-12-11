@@ -1,0 +1,65 @@
+﻿
+Console.WriteLine("================================");
+Console.WriteLine("====== NOTENRECHNER PRO =========");
+Console.WriteLine("================================");
+
+Console.WriteLine("Wie viele Noten hast du?");
+int anzahl = Convert.ToInt32(Console.ReadLine());
+
+double summe = 0;
+double gesamtGewichtung = 0;
+
+for (int i = 1; i <= anzahl; i++)
+{
+    Console.WriteLine("Gib deine " + i + ". Note ein:");
+    double note = Convert.ToDouble(Console.ReadLine());
+
+    Console.WriteLine("Wie stark zählt diese Note?");
+    Console.WriteLine("1 = Ganze Note");
+    Console.WriteLine("0.5 = Halbe Note");
+    Console.WriteLine("0.25 = Viertelnote");
+
+    double gewichtung = Convert.ToDouble(Console.ReadLine());
+
+    summe = summe + note * gewichtung;
+    gesamtGewichtung = gesamtGewichtung + gewichtung;
+}
+
+double durchschnitt = summe / gesamtGewichtung;
+
+Console.WriteLine("Dein aktueller Schnitt: " +
+    Math.Round(durchschnitt, 2));
+
+Console.WriteLine("Was ist deine Zielnote?");
+double zielnote = Convert.ToDouble(Console.ReadLine());
+
+Console.WriteLine("Wie viele Prüfungen hast du noch?");
+int pruefungen = Convert.ToInt32(Console.ReadLine());
+
+double zukuenftigeGewichtung = 0;
+
+for (int i = 1; i <= pruefungen; i++)
+{
+    Console.WriteLine("Wie stark zählt die " + i + ". zukünftige Prüfung?");
+    double gewichtung = Convert.ToDouble(Console.ReadLine());
+
+    zukuenftigeGewichtung = zukuenftigeGewichtung + gewichtung;
+}
+
+double benoetigteNote =
+    (zielnote * (gesamtGewichtung + zukuenftigeGewichtung) - summe)
+    / zukuenftigeGewichtung;
+
+if (benoetigteNote > 6)
+{
+    Console.WriteLine("Deine Zielnote ist nicht mehr erreichbar!");
+}
+else if (benoetigteNote <= 1)
+{
+    Console.WriteLine("Du erreichst deine Zielnote auch mit einer 1!");
+}
+else
+{
+    Console.WriteLine("Du brauchst durchschnittlich eine " +
+        Math.Round(benoetigteNote, 2));
+}
