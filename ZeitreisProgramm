@@ -1,0 +1,34 @@
+
+Console.WriteLine("================================");
+Console.WriteLine("========== ZEITMASCHINE =========");
+Console.WriteLine("================================");
+
+DateTime datum = DateTime.Today;
+
+Console.WriteLine("Heutiges Datum: " + datum.ToShortDateString());
+
+Console.WriteLine("Wohin möchtest du reisen?");
+Console.WriteLine("1. Zukunft");
+Console.WriteLine("2. Vergangenheit");
+
+string auswahl = Console.ReadLine();
+
+Console.WriteLine("Wie viele Jahre möchtest du reisen?");
+int jahre = Convert.ToInt32(Console.ReadLine());
+
+if (auswahl == "1")
+{
+    datum = datum.AddYears(jahre);
+    Console.WriteLine("Du bist jetzt in der Zukunft!");
+    Console.WriteLine("Datum: " + datum.ToShortDateString());
+}
+else if (auswahl == "2")
+{
+    datum = datum.AddYears(-jahre);
+    Console.WriteLine("Du bist jetzt in der Vergangenheit!");
+    Console.WriteLine("Datum: " + datum.ToShortDateString());
+}
+else
+{
+    Console.WriteLine("Ungültige Auswahl!");
+}
