@@ -1,0 +1,44 @@
+﻿
+Console.WriteLine("================================");
+Console.WriteLine("========== NOTENRECHNER =========");
+Console.WriteLine("================================");
+
+Console.WriteLine("Wie viele Noten hast du?");
+int anzahl = Convert.ToInt32(Console.ReadLine());
+
+double summe = 0;
+
+for (int i = 1; i <= anzahl; i++)
+{
+    Console.WriteLine("Gib deine " + i + ". Note ein:");
+    double note = Convert.ToDouble(Console.ReadLine());
+
+    summe = summe + note;
+}
+
+double durchschnitt = summe / anzahl;
+
+Console.WriteLine("Dein aktueller Schnitt: " + Math.Round(durchschnitt, 2));
+
+Console.WriteLine("Was ist deine Zielnote?");
+double zielnote = Convert.ToDouble(Console.ReadLine());
+
+Console.WriteLine("Wie viele Prüfungen hast du noch?");
+int pruefungen = Convert.ToInt32(Console.ReadLine());
+
+double benoetigteNote =
+    (zielnote * (anzahl + pruefungen) - summe) / pruefungen;
+
+if (benoetigteNote > 6)
+{
+    Console.WriteLine("Deine Zielnote ist nicht mehr erreichbar!");
+}
+else if (benoetigteNote <= 1)
+{
+    Console.WriteLine("Du erreichst deine Zielnote auch mit einer 1!");
+}
+else
+{
+    Console.WriteLine("Du brauchst durchschnittlich eine " +
+        Math.Round(benoetigteNote, 2));
+}
