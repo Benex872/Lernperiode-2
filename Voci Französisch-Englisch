@@ -1,0 +1,39 @@
+var franz = new Dictionary<string, string>();
+var englisch = new Dictionary<string, string>();
+Random zufall = new Random();
+
+while (true)
+{
+    Console.Write("\n1) Französisch  2) Englisch  3) Ende: ");
+    var sprache = Console.ReadLine();
+    if (sprache == "3") break;
+    if (sprache != "1" && sprache != "2") continue;
+    var woerter = sprache == "1" ? franz : englisch;
+
+    Console.Write("1) Wort hinzufügen  2) Abfragen: ");
+    var wahl = Console.ReadLine();
+
+    if (wahl == "1")
+    {
+        Console.Write("Deutsch: ");
+        string deutsch = (Console.ReadLine() ?? "").Trim();
+        Console.Write("Übersetzung: ");
+        woerter[deutsch] = (Console.ReadLine() ?? "").Trim();
+    }
+    else if (wahl == "2")
+    {
+        int richtig = 0;
+        foreach (var wort in woerter.OrderBy(w => zufall.Next()))
+        {
+            Console.Write($"{wort.Key} = ");
+            string antwort = (Console.ReadLine() ?? "").Trim();
+            if (antwort.ToLower() == wort.Value.ToLower())
+            {
+                richtig++;
+                Console.WriteLine("Richtig!");
+            }
+            else Console.WriteLine($"Falsch, richtig: {wort.Value}");
+        }
+        Console.WriteLine($"{richtig} von {woerter.Count} richtig.");
+    }
+}
