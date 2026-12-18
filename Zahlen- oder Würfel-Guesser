@@ -1,0 +1,29 @@
+Random zufall = new Random();
+
+while (true)
+{
+    Console.Write("\n1) Zahlen-Guesser  2) Würfel-Guesser  3) Ende: ");
+    var wahl = Console.ReadLine();
+
+    if (wahl == "1")
+    {
+        int geheim = zufall.Next(1, 101), tipp = 0, versuche = 0;
+        while (tipp != geheim)
+        {
+            Console.Write("Tipp (1-100): ");
+            if (!int.TryParse(Console.ReadLine(), out tipp)) continue;
+            versuche++;
+            if (tipp < geheim) Console.WriteLine("Grösser!");
+            else if (tipp > geheim) Console.WriteLine("Kleiner!");
+        }
+        Console.WriteLine($"Richtig! {versuche} Versuche.");
+    }
+    else if (wahl == "2")
+    {
+        Console.Write("Was wird gewürfelt (1-6)? ");
+        int.TryParse(Console.ReadLine(), out int tipp);
+        int wurf = zufall.Next(1, 7);
+        Console.WriteLine($"Gewürfelt: {wurf}. " + (tipp == wurf ? "Richtig!" : "Falsch!"));
+    }
+    else if (wahl == "3") break;
+}
