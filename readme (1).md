@@ -79,9 +79,21 @@ Heute habe ich mein Stat Programm zum Grossteil Fertig Programmiert und habe dab
 
 
 ## 18.12.2026
-- [ ] Eine Reflexion schreiben.
-- [ ] Das Stat Programm soll die möglickeit haben verschiedene gegner auszuwählen.
-- [ ] Ein Rechner Programm das eine Geheime funktion hat.
-- [ ] ein Programm Bauen in dem man zwischen einen Zahlen Guesser und einen Würfel guesser enrtscheiden kann.
-- [ ] Ein Franz und englisch vocy programm machen bei dem man die wörter selber einfügen kann.
-- [ ] ein Programm schreiben in dem man Mathe rechnen kann und es eine geheime funktion hat in der man ein spiel unlocken kann.
+- [x] Eine Reflexion schreiben.
+- [x] Das Stat Programm soll die möglickeit haben verschiedene gegner auszuwählen.
+- [x] Ein Rechner Programm das eine Geheime funktion hat.
+- [x] ein Programm Bauen in dem man zwischen einen Zahlen Guesser und einen Würfel guesser enrtscheiden kann.
+- [x] Ein Franz und englisch vocy programm machen bei dem man die wörter selber einfügen kann.
+- [x] ein Programm schreiben in dem man Mathe rechnen kann und es eine geheime funktion hat in der man ein spiel unlocken kann.
+
+## Reflextion
+
+In dieser Zeit habe ich viele verschiedene Programme in C# geschrieben. Angefangen habe ich mit einfachen Sachen wie dem Mathe-Rechner, dem Durchschnittsrechner und dem Zahlen-Guesser. Danach wurden die Programme Schritt für Schritt grösser.
+
+Ein Teil meiner Programme hat mit Rechnen und Noten zu tun, zum Beispiel der Durchschnitt für Fächer, der Modus und die Notenrechner mit Gewichtung und mit Zielnoten. Ich habe auch Programme gemacht, die Früchte, Namen und Dateien alphabetisch ordnen. Zum Lernen habe ich Vokabeltrainer für Englisch und Französisch geschrieben, zuerst einzeln und am Schluss beide Sprachen in einem Programm. Dazu kamen Spiele wie das Stat-Programm mit Gegnerauswahl, der Zahlen- oder Würfel-Guesser und die Zeitmaschine. Zwei Programme haben sogar eine geheime Funktion, und bei einem davon kann man ein Spiel freischalten.
+
+Am meisten habe ich gelernt, meine Programme etwas schlauer zu schreiben. Ich achte jetzt darauf, keine unnötigen Zeilen zu schreiben. So wird der Code kürzer und übersichtlicher, und ich finde Fehler schneller. Einige Programme habe ich auch ein zweites Mal gemacht und verbessert, zum Beispiel die Vokabeltrainer und den Zahlen-Guesser.
+
+Mit den Arrays habe ich immer noch ein bisschen Probleme. Man braucht sie vor allem, wenn ein Programm viele Werte speichern muss, zum Beispiel Namen, Noten oder Gegner. Deshalb möchte ich sie weiter üben, am besten mit kleinen Programmen. Ausserdem will ich zuerst überlegen, wie ich etwas einfach lösen kann, bevor ich mit dem Code anfange.
+
+Insgesamt habe ich viele Programme geschafft und merke, dass mein Code besser geworden ist. Wenn ich bei den Arrays sicherer werde, kann ich auch grössere Programme machen.
